@@ -1,0 +1,524 @@
+/* ==========================================================================
+   components.css - Ant Design primitives restyled to the Aether dark theme:
+   progress, cards, buttons, inputs, tags, switches, radios, chips, modals,
+   dropdowns and selects.
+   ========================================================================== */
+
+.telemetry-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 22px !important;
+    transition: all 0.25s ease !important;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+}
+
+.telemetry-card:hover {
+    border-color: var(--border-strong) !important;
+    background: var(--bg-card-hover) !important;
+    transform: translateY(-2px);
+}
+
+.telemetry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.telemetry-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.telemetry-badge {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: #ffffff;
+}
+
+.gauge-center-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.telemetry-stat-label {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    text-align: center;
+}
+
+.telemetry-sub-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 2px;
+}
+
+.ant-progress-circle-trail {
+    stroke: #181c24 !important;
+}
+
+.ant-progress-inner {
+    background-color: transparent !important;
+}
+
+.ant-progress-text,
+.ant-progress-circle .ant-progress-text,
+.ant-progress-dashboard .ant-progress-text,
+.ant-progress-inner .ant-progress-text,
+.ant-progress .ant-progress-text,
+.telemetry-card .ant-progress-text {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-weight: 700 !important;
+}
+
+.ant-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+    color: var(--text-main) !important;
+    box-shadow: var(--shadow-card) !important;
+    transition: all 0.25s ease !important;
+}
+
+.ant-card:hover {
+    border-color: var(--border-strong) !important;
+}
+
+.ant-card-head {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 0 22px !important;
+}
+
+.ant-card-head-title {
+    color: #ffffff !important;
+}
+
+.ant-card-body {
+    padding: 22px !important;
+}
+
+.ant-btn {
+    border-radius: var(--radius-sm) !important;
+    font-weight: 600 !important;
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.ant-btn:hover, .ant-btn:focus {
+    background: var(--bg-surface-hover);
+    border-color: var(--border-strong);
+    color: #ffffff;
+}
+
+.ant-btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4) !important;
+}
+
+.ant-btn-primary:hover, .ant-btn-primary:focus {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.55) !important;
+}
+
+.ant-btn-danger {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    color: #ef4444 !important;
+}
+
+.ant-btn-danger:hover {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #ef4444 !important;
+}
+
+.ant-input, .ant-input-number, .ant-select-selection {
+    background: var(--bg-surface-elevated) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    color: #ffffff !important;
+    font-size: 13px;
+    transition: all 0.2s ease !important;
+    height: 40px !important;
+    line-height: 38px !important;
+}
+
+.ant-input-number-input {
+    height: 38px !important;
+    line-height: 38px !important;
+    color: #ffffff !important;
+}
+
+.ant-input:focus, .ant-input-number:focus, .ant-select-focused .ant-select-selection {
+    border-color: #ffffff !important;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12) !important;
+}
+
+.ant-input::placeholder,
+.ant-input-number-input::placeholder,
+input::placeholder,
+textarea::placeholder,
+.ant-select-selection__placeholder {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.ant-form-item-label > label {
+    color: var(--text-muted) !important;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.ant-tag {
+    background: var(--bg-surface-elevated) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-main) !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    padding: 3px 8px !important;
+    line-height: 1.4 !important;
+}
+
+.ant-switch {
+    background-color: #1e2430 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    transition: all 0.25s ease !important;
+}
+
+.ant-switch::after {
+    background-color: #94a3b8 !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.ant-switch-checked {
+    background: #10b981 !important;
+    background-image: linear-gradient(135deg, #10b981, #059669) !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.4) !important;
+}
+
+.ant-switch-checked::after {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+.ant-switch:focus {
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25) !important;
+}
+
+.ant-switch-inner {
+    color: #cbd5e1 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+.ant-switch-checked .ant-switch-inner {
+    color: #ffffff !important;
+}
+
+.ant-radio-group {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--border-subtle) !important;
+    padding: 3px !important;
+    border-radius: var(--radius-sm) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+.ant-radio-button-wrapper {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--text-muted) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    height: 28px !important;
+    line-height: 28px !important;
+    padding: 0 14px !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.ant-radio-button-wrapper:not(:first-child)::before {
+    display: none !important;
+}
+
+.ant-radio-button-wrapper:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.ant-radio-button-wrapper-checked,
+.ant-radio-button-wrapper-checked:first-child,
+.ant-radio-button-wrapper-checked:last-child {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4) !important;
+}
+
+.ant-radio-button-wrapper-checked:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+}
+
+/* Filter chips */
+.proto-filter-chips {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    padding: 5px 14px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.filter-chip:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.filter-chip.active {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4) !important;
+    font-weight: 700 !important;
+}
+
+.ant-modal-content {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95) !important;
+    overflow: hidden;
+}
+
+.ant-modal-header {
+    background: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    padding: 20px 24px !important;
+}
+
+.ant-modal-title {
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.3px;
+}
+
+.ant-modal-close-x {
+    color: var(--text-dim) !important;
+    transition: color 0.2s ease;
+}
+
+.ant-modal-close-x:hover {
+    color: #ffffff !important;
+}
+
+.ant-modal-body {
+    padding: 24px !important;
+    color: var(--text-main) !important;
+}
+
+.ant-modal-footer {
+    background: var(--bg-surface-elevated) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    padding: 16px 24px !important;
+}
+
+.ant-modal-confirm .ant-modal-content {
+    background: #0f131c !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95) !important;
+    padding: 24px 28px !important;
+}
+
+.ant-modal-confirm .ant-modal-confirm-title,
+.ant-modal-confirm-body .ant-modal-confirm-title,
+.ant-modal-confirm-title {
+    color: #ffffff !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+}
+
+.ant-modal-confirm .ant-modal-confirm-content,
+.ant-modal-confirm-body .ant-modal-confirm-content,
+.ant-modal-confirm-content {
+    color: #cbd5e1 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    margin-top: 8px !important;
+}
+
+.ant-modal-confirm-body > .anticon {
+    font-size: 26px !important;
+    margin-right: 16px !important;
+}
+
+.ant-modal-confirm-body > .anticon-question-circle,
+.ant-modal-confirm-body > .anticon-exclamation-circle {
+    color: #f59e0b !important;
+}
+
+.ant-modal-confirm-btns {
+    margin-top: 24px !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.ant-modal-confirm-btns .ant-btn {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #e2e8f0 !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    height: 38px !important;
+    padding: 0 18px !important;
+    transition: all 0.2s ease !important;
+}
+
+.ant-modal-confirm-btns .ant-btn:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.ant-modal-confirm-btns .ant-btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4) !important;
+}
+
+.ant-modal-confirm-btns .ant-btn-primary:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.6) !important;
+}
+
+.ant-modal-confirm-btns .ant-btn-danger,
+.ant-modal-confirm-btns .ant-btn-dangerous,
+.ant-modal-confirm-btns button[class*="danger"] {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.5) !important;
+}
+
+.ant-modal-confirm-btns .ant-btn-danger:hover,
+.ant-modal-confirm-btns .ant-btn-dangerous:hover,
+.ant-modal-confirm-btns button[class*="danger"]:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.7) !important;
+}
+
+/* Full-screen / wide inbound modal sizing lives in aether/inbound_modal.html,
+   which is injected after this stylesheet. Keep modal layout rules there. */
+
+.ant-dropdown-menu, .ant-select-dropdown-menu {
+    background: var(--bg-surface-elevated) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8) !important;
+    padding: 6px !important;
+}
+
+.ant-select-dropdown {
+    background: var(--bg-surface-elevated) !important;
+}
+
+.ant-dropdown-menu-item, .ant-select-dropdown-menu-item {
+    border-radius: var(--radius-sm) !important;
+    color: #e2e8f0 !important;
+    font-weight: 500 !important;
+    padding: 8px 14px !important;
+    transition: all 0.15s ease !important;
+}
+
+.ant-dropdown-menu-item:hover, .ant-select-dropdown-menu-item-active {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+.ant-select-dropdown-menu-item-selected {
+    background: rgba(99, 102, 241, 0.25) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-left: 3px solid #6366f1 !important;
+}
+
+.ant-select-dropdown-menu-item-selected *,
+.ant-select-dropdown-menu-item-selected:hover *,
+.ant-select-dropdown-menu-item-selected.ant-select-dropdown-menu-item-active * {
+    color: #ffffff !important;
+}
+
+.ant-select-dropdown-menu-item-selected:hover,
+.ant-select-dropdown-menu-item-selected.ant-select-dropdown-menu-item-active {
+    background: rgba(99, 102, 241, 0.35) !important;
+    color: #ffffff !important;
+}
+

@@ -1,6 +1,6 @@
 {{define "form/vless"}}
 <div style="margin: 10px 0 16px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <div class="client-accounts-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
         <span style="font-weight: 700; color: #ffffff; font-size: 13px;">
             <a-icon type="team" style="color: var(--accent-cyan); margin-right: 6px;"></a-icon>
             Client Accounts & Usage Limits ([[ inbound.settings.vlesses.length ]])
@@ -14,13 +14,13 @@
     <div v-for="(vless, index) in inbound.settings.vlesses" :key="index"
          style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="client-meta-row" style="display: flex; align-items: center; gap: 8px;">
                 <a-tag color="blue" style="font-weight: 700;">Client #[[ index + 1 ]]</a-tag>
                 <span v-if="vless.email" style="font-weight: 600; color: #ffffff; font-size: 13px;">[[ vless.email ]]</span>
-                <span v-if="vless.totalGB > 0" style="font-size: 11px; color: var(--accent-cyan); background: rgba(0, 242, 254, 0.1); padding: 2px 6px; border-radius: 4px;">
+                <span class="client-limit-badge" v-if="vless.totalGB > 0" style="font-size: 11px; color: var(--accent-cyan); background: rgba(0, 242, 254, 0.1); padding: 2px 6px; border-radius: 4px;">
                     Limit: [[ vless.totalGB ]] GB
                 </span>
-                <span v-else style="font-size: 11px; color: var(--text-dim); background: rgba(255, 255, 255, 0.05); padding: 2px 6px; border-radius: 4px;">
+                <span class="client-limit-badge" v-else style="font-size: 11px; color: var(--text-dim); background: rgba(255, 255, 255, 0.05); padding: 2px 6px; border-radius: 4px;">
                     Unlimited
                 </span>
             </div>

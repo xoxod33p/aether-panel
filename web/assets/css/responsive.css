@@ -1,0 +1,801 @@
+/* ==========================================================================
+   responsive.css - every media query in the app lives here, loaded last so
+   small-viewport rules win the cascade without specificity hacks.
+   Breakpoints: 767px (phone), 575px (small phone), 380px (very small phone),
+   plus hover / orientation / reduced-motion capability queries.
+   ========================================================================== */
+
+/* ==========================================================================
+   MOBILE LAYER
+   Phone-first responsive rules. Everything here is scoped to small viewports
+   so desktop rendering stays byte-for-byte identical.
+   Breakpoints: 767px (phone/tablet), 575px (phone), 380px (small phone).
+   ========================================================================== */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+button, a, [role="button"], .ant-btn, .filter-chip, .filter-chip-btn,
+.view-mode-btn, .ant-menu-item, .ant-tabs-tab {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* --------------------------------------------------------------------------
+   1. Off-canvas navigation
+   The sider is kept at full width by ant-design and moved off-canvas by CSS.
+   Previously it relied on collapse-to-zero-width, whose reopen tab was
+   clipped by .ant-layout-sider{overflow-x:hidden} - leaving phones with no
+   reachable navigation at all.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .ant-layout-sider {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        width: 272px !important;
+        min-width: 0 !important;
+        max-width: 82vw !important;
+        flex: 0 0 auto !important;
+        z-index: 1200 !important;
+        transform: translateX(-102%);
+        visibility: hidden;
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.28s;
+        box-shadow: 14px 0 44px rgba(0, 0, 0, 0.75);
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    body.nav-open .ant-layout-sider {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0s;
+    }
+
+    body.nav-open {
+        overflow: hidden;
+    }
+
+    .ant-layout-sider .sider-brand {
+        padding: 16px 14px 14px !important;
+    }
+
+    .ant-layout-sider .sider-brand .brand-logo-img {
+        width: 168px !important;
+        max-height: 82px !important;
+    }
+
+    .ant-layout-sider .ant-menu-dark {
+        padding: 10px 8px !important;
+    }
+
+    /* comfortable thumb targets */
+    .ant-layout-sider .ant-menu-dark .ant-menu-item {
+        height: 48px !important;
+        line-height: 48px !important;
+        font-size: 15px !important;
+        margin: 4px 0 !important;
+    }
+
+    .ant-layout-sider .sider-footer {
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+.nav-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1150;
+    background: rgba(2, 3, 5, 0.68);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+@media (max-width: 767px) {
+    .nav-backdrop {
+        display: block;
+    }
+
+    body.nav-open .nav-backdrop {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.25s ease, visibility 0s linear 0s;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2. Header
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .header-left {
+        gap: 10px !important;
+        min-width: 0;
+    }
+
+    .header-title-box {
+        gap: 8px !important;
+        min-width: 0;
+    }
+
+    .header-page-title {
+        font-size: 16px !important;
+        max-width: 46vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .header-right {
+        gap: 8px !important;
+        flex-shrink: 0;
+    }
+
+    .header-logout-btn {
+        height: 36px !important;
+        padding: 0 12px !important;
+        font-size: 12px !important;
+    }
+
+    .header-status-pill {
+        font-size: 10px !important;
+        padding: 3px 8px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .header-page-title {
+        font-size: 15px !important;
+        max-width: 40vw;
+    }
+
+    .header-logout-btn {
+        width: 36px !important;
+        padding: 0 !important;
+    }
+
+    .header-logout-btn > span {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3. Forms - prevent iOS zoom-on-focus and stop inline forms from crushing
+   iOS Safari zooms the viewport whenever a focused control is under 16px.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .ant-input,
+    .ant-input-number-input,
+    .ant-calendar-input,
+    .ant-select-selection-selected-value,
+    .ant-select-selection__placeholder,
+    .ant-select-search__field,
+    .login-card .ant-input,
+    input,
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+
+    /* inline forms (transport, TLS, KCP/QUIC, sniffing) stack vertically */
+    .ant-form-inline .ant-form-item {
+        display: block !important;
+        width: 100% !important;
+        margin-right: 0 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .ant-form-inline .ant-form-item > .ant-form-item-label {
+        display: block !important;
+        width: 100% !important;
+        text-align: left !important;
+        padding-bottom: 4px !important;
+        line-height: 1.4 !important;
+        white-space: normal;
+    }
+
+    .ant-form-inline .ant-form-item-control-wrapper,
+    .ant-form-inline .ant-form-item-control {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .ant-form-inline .ant-select,
+    .ant-form-inline .ant-input,
+    .ant-form-inline .ant-input-number,
+    .ant-form-inline .ant-calendar-picker,
+    .ant-form-inline .ant-input-group-wrapper {
+        width: 100% !important;
+    }
+
+    .ant-form-item {
+        margin-bottom: 16px !important;
+    }
+
+    /* Name/Value header pairs inside TCP camo config sit at 50% inline width
+       and become unreadable; restore the antd default so they fill the row */
+    .ant-form-item .ant-input-group > .ant-input {
+        width: 100% !important;
+    }
+
+    .ant-form-item-label > label {
+        white-space: normal;
+        line-height: 1.4;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons & controls - thumb-sized targets
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .ant-btn {
+        min-height: 40px;
+        height: 40px;
+        padding: 0 14px;
+    }
+
+    .ant-btn-sm {
+        min-height: 32px;
+        height: 32px;
+    }
+
+    .filter-chip {
+        padding: 8px 14px !important;
+        font-size: 12px !important;
+    }
+
+    .view-mode-btn {
+        padding: 8px 12px !important;
+    }
+
+    .ant-radio-button-wrapper {
+        height: 34px !important;
+        line-height: 34px !important;
+    }
+
+    .ant-tag {
+        font-size: 12px !important;
+    }
+
+    /* native-feeling horizontal scrollers */
+    .proto-filter-chips,
+    .filter-chips-group {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        max-width: 100%;
+    }
+
+    .proto-filter-chips::-webkit-scrollbar,
+    .filter-chips-group::-webkit-scrollbar {
+        display: none;
+        height: 0;
+    }
+
+    .filter-chip,
+    .filter-chip-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .filter-chips-group {
+        overflow-x: auto;
+        padding: 4px !important;
+    }
+
+    .filter-chip-btn {
+        min-height: 36px;
+        padding: 8px 12px !important;
+    }
+}
+
+@media (max-width: 575px) {
+    /* search fields go full-bleed instead of a fixed 240-260px */
+    .toolbar-search {
+        width: 100% !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. Toolbars - stack instead of squeezing
+   -------------------------------------------------------------------------- */
+.logs-toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+@media (max-width: 767px) {
+    .filter-toolbar,
+    .settings-action-bar,
+    .logs-controls-bar {
+        padding: 14px !important;
+        align-items: stretch !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    /* holds the mobile nav trigger beside the log source chips */
+    .logs-toolbar-row {
+        max-width: 100%;
+    }
+
+    .logs-toolbar-row .filter-chips-group {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .filter-toolbar > div,
+    .settings-action-bar > div,
+    .logs-controls-bar > div {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .settings-action-bar > div:last-child,
+    .filter-toolbar > div:last-child {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 10px !important;
+    }
+
+    .settings-action-bar .ant-btn,
+    .filter-toolbar .ant-btn {
+        flex: 1 1 auto;
+    }
+
+    .hero-status-bar {
+        padding: 16px !important;
+        gap: 12px !important;
+    }
+
+    .hero-status-left {
+        gap: 10px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   6. Cards & grids
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .telemetry-card,
+    .net-stat-card,
+    .inbound-card,
+    .client-card,
+    .stat-badge-card {
+        padding: 16px !important;
+        border-radius: var(--radius-md) !important;
+    }
+
+    /* hover lift is meaningless on touch and causes sticky states */
+    .telemetry-card:hover,
+    .net-stat-card:hover,
+    .inbound-card:hover,
+    .client-card:hover,
+    .stat-badge-card:hover {
+        transform: none !important;
+    }
+
+    .inbound-card-grid,
+    .client-card-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+        margin-top: 14px !important;
+    }
+
+    .stat-badge-card {
+        gap: 12px !important;
+    }
+
+    .stat-icon-wrap {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 16px !important;
+    }
+
+    .bandwidth-box {
+        padding: 12px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .bandwidth-top-row,
+    .bandwidth-meta-row {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+
+    .info-detail-container {
+        padding: 14px !important;
+        gap: 10px !important;
+    }
+
+    .info-detail-row {
+        flex-wrap: wrap;
+        gap: 2px 12px;
+        align-items: flex-start;
+    }
+
+    .info-detail-label {
+        flex: 0 0 auto;
+    }
+
+    .info-detail-val {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7. Card action rows - 2-up on phones instead of 4 crushed buttons
+   -------------------------------------------------------------------------- */
+@media (max-width: 575px) {
+    .inbound-actions-row,
+    .client-actions {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .inbound-actions-row .ant-btn,
+    .client-actions .ant-btn {
+        flex: 1 1 calc(50% - 4px) !important;
+        min-width: 0;
+        padding: 0 10px !important;
+        font-size: 12.5px !important;
+        height: 40px !important;
+    }
+
+    .inbound-actions-row .action-more-btn {
+        flex: 0 0 40px !important;
+        width: 40px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7b. Dense meta text - 11px is legible on a desktop panel but not on a
+   phone held at arm's length, so nudge it to 12px and let the paired rows
+   wrap rather than collide.
+   -------------------------------------------------------------------------- */@media (max-width: 767px) {
+    .bandwidth-percent-tag,
+    .telemetry-badge,
+    .telemetry-sub-label,
+    .proto-badge,
+    .client-key-row,
+    .sider-version-tag,
+    .inbound-card-title,
+    .client-title {
+        font-size: 12px !important;
+    }
+
+    .client-usage-box > div {
+        flex-wrap: wrap;
+        gap: 2px 10px;
+    }
+
+    .client-usage-box span {
+        font-size: 12px !important;
+    }
+
+    .client-subtitle {
+        font-size: 12px !important;
+        flex-wrap: wrap;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7c. Inbound editor: the "Client Accounts & Usage Limits (n)" heading and
+   the Add Client button cannot share one line on a phone.
+   -------------------------------------------------------------------------- */
+@media (max-width: 575px) {
+    .client-accounts-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .client-accounts-header > span {
+        flex: 1 1 100%;
+        line-height: 1.45;
+    }
+
+    .client-accounts-header .ant-btn {
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+
+    /* a long client email otherwise pushes the quota badge off the row */
+    .client-meta-row {
+        flex-wrap: wrap;
+    }
+
+    .client-limit-badge {
+        font-size: 12px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   8. Long strings - paths, UUIDs, base64 keys must not blow out the layout
+   -------------------------------------------------------------------------- */
+.guide-code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+.guide-box code,
+.inbound-card code,
+.info-detail-val code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+@media (max-width: 767px) {
+    .guide-box {
+        padding: 16px !important;
+        margin: 14px !important;
+    }
+
+    .guide-code {
+        padding: 10px 12px !important;
+        font-size: 12.5px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   9. Tabs - scroll horizontally on touch instead of overflowing into arrows
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .ant-tabs-nav-container {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .ant-tabs-nav-container::-webkit-scrollbar {
+        display: none;
+        height: 0;
+    }
+
+    .ant-tabs-nav-container-scrolling {
+        padding: 0 !important;
+    }
+
+    .ant-tabs-tab-prev,
+    .ant-tabs-tab-next {
+        display: none !important;
+    }
+
+    .ant-tabs-nav-wrap,
+    .ant-tabs-nav-scroll {
+        overflow: visible !important;
+    }
+
+    .ant-tabs-nav .ant-tabs-tab {
+        padding: 12px 14px !important;
+        font-size: 13px !important;
+        margin-right: 8px !important;
+    }
+
+    .ant-tabs-bar {
+        margin-bottom: 12px !important;
+    }
+
+    .ant-list-item {
+        padding: 16px 14px !important;
+    }
+
+    .ant-list-item-meta {
+        margin-bottom: 12px !important;
+    }
+
+    .ant-list-item-meta-title {
+        margin-bottom: 6px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   10. Modals & overlays
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .ant-modal {
+        top: 12px !important;
+        padding-bottom: 12px !important;
+    }
+
+    .ant-modal-body {
+        padding: 18px 16px !important;
+    }
+
+    .ant-modal-header {
+        padding: 16px !important;
+    }
+
+    .ant-modal-footer {
+        padding: 14px 16px calc(14px + env(safe-area-inset-bottom)) !important;
+        display: flex;
+        gap: 10px;
+    }
+
+    .ant-modal-footer .ant-btn {
+        flex: 1;
+        margin-left: 0 !important;
+    }
+
+    .ant-modal-confirm .ant-modal-content {
+        padding: 20px !important;
+    }
+
+    .ant-modal-confirm-btns {
+        display: flex !important;
+        gap: 10px !important;
+        margin-top: 20px !important;
+    }
+
+    .ant-modal-confirm-btns .ant-btn {
+        flex: 1;
+    }
+
+    .ant-modal-confirm-body > .anticon {
+        font-size: 22px !important;
+        margin-right: 12px !important;
+    }
+
+    .ant-modal-wrap {
+        overflow-x: hidden !important;
+    }
+
+    /* QR canvas is a fixed 240px square - let it scale down */
+    #qrCode {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 240px;
+    }
+
+    .ant-modal-body > div[style*="background: #ffffff"] {
+        padding: 12px !important;
+    }
+
+    /* dropdowns/pickers stay inside the viewport */
+    .ant-select-dropdown,
+    .ant-calendar-picker-container {
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    .ant-dropdown-menu-item,
+    .ant-select-dropdown-menu-item {
+        padding: 10px 12px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   11. Live logs terminal
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    /* The desktop rule sizes the terminal off a fixed 310px of chrome above
+       it, which is wrong here: the control bar wraps into several rows on a
+       phone. Let the window track its content instead and cap the scrollback. */
+    .terminal-window {
+        height: auto;
+        min-height: 0;
+        border-radius: var(--radius-md);
+    }
+
+    .terminal-body {
+        max-height: 58vh;
+        max-height: 58dvh;
+        min-height: 240px;
+        padding: 12px !important;
+        font-size: 11.5px !important;
+        line-height: 1.6 !important;
+    }
+
+    .terminal-header,
+    .terminal-footer {
+        padding: 8px 12px !important;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        line-height: 1.5;
+    }
+
+    .log-line {
+        gap: 8px;
+    }
+
+    .log-line-num {
+        min-width: 26px;
+        font-size: 10px;
+    }
+
+    .logs-controls-bar .ant-input-search {
+        width: 100% !important;
+    }
+
+    .logs-controls-bar .ant-select {
+        flex: 1 1 120px;
+    }
+
+    /* the inline icon buttons are icon-only, so keep them square */
+    .logs-controls-bar .ant-btn {
+        flex: 0 0 auto;
+        padding: 0 12px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   12. Touch devices: neutralise hover-only affordances
+   -------------------------------------------------------------------------- */
+@media (hover: none) {
+    .telemetry-card:hover,
+    .net-stat-card:hover,
+    .inbound-card:hover,
+    .client-card:hover,
+    .stat-badge-card:hover {
+        transform: none !important;
+    }
+
+    .sider-brand .brand-logo-img:hover {
+        transform: none !important;
+    }
+
+    .ant-btn-primary:hover,
+    .ant-btn-primary:focus {
+        transform: none !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   13. Landscape phones - reclaim vertical space
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+    .aether-header {
+        height: 52px !important;
+        line-height: 52px !important;
+    }
+
+    .ant-layout-content {
+        padding-top: 12px !important;
+    }
+
+    .terminal-body {
+        max-height: 62vh;
+        min-height: 180px;
+    }
+
+    .ant-layout-sider .sider-brand {
+        padding: 10px 14px !important;
+    }
+
+    .ant-layout-sider .sider-brand .brand-logo-img {
+        width: 120px !important;
+        max-height: 56px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   14. Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .ant-layout-sider,
+    .nav-backdrop {
+        transition-duration: 0.01ms !important;
+    }
+
+    .status-dot-pulse {
+        animation: none !important;
+    }
+}
+

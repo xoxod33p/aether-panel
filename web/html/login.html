@@ -181,6 +181,79 @@
         z-index: 10;
         font-family: monospace;
     }
+
+    /* ---------------------------------------------------------------
+       Mobile: keep the card inside the viewport with room for the
+       on-screen keyboard, and give the controls thumb-sized targets.
+       --------------------------------------------------------------- */
+    @media (max-width: 480px) {
+        body {
+            align-items: flex-start;
+        }
+
+        #app {
+            padding: max(20px, env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        .login-card {
+            border-radius: 22px;
+            padding: 26px 18px 22px;
+        }
+
+        .logo-container {
+            width: 190px !important;
+        }
+
+        .logo-container img {
+            max-height: 96px !important;
+        }
+
+        .login-header {
+            margin-bottom: 20px;
+        }
+
+        .login-card .ant-input {
+            height: 48px;
+            border-radius: 14px !important;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .btn-submit {
+            height: 48px;
+            font-size: 15px;
+        }
+
+        .input-icon {
+            right: 16px;
+        }
+    }
+
+    /* Landscape phones: the logo must yield vertical space to the form */
+    @media (max-height: 560px) and (orientation: landscape) {
+        body {
+            align-items: flex-start;
+        }
+
+        .logo-container,
+        .glow-orb,
+        .login-footer {
+            display: none !important;
+        }
+
+        .login-header {
+            margin-bottom: 14px;
+        }
+
+        .login-card {
+            max-width: 460px;
+            padding: 20px;
+        }
+    }
 </style>
 <body>
 <div id="app" v-cloak>

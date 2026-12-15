@@ -207,23 +207,26 @@
         <a-layout-content>
             <div class="logs-container">
                 <div class="logs-controls-bar">
-                    <div class="filter-chips-group">
-                        <button class="filter-chip-btn" :class="{ active: sourceFilter === 'all' }" @click="sourceFilter = 'all'">
-                            All Logs
-                        </button>
-                        <button class="filter-chip-btn" :class="{ active: sourceFilter === 'xray' }" @click="sourceFilter = 'xray'">
-                            <a-icon type="thunderbolt"></a-icon> Xray Engine
-                        </button>
-                        <button class="filter-chip-btn" :class="{ active: sourceFilter === 'system' }" @click="sourceFilter = 'system'">
-                            <a-icon type="desktop"></a-icon> System Journal
-                        </button>
-                        <button class="filter-chip-btn" :class="{ active: sourceFilter === 'files' }" @click="sourceFilter = 'files'">
-                            <a-icon type="file-text"></a-icon> Access / Error Files
-                        </button>
+                    <div class="logs-toolbar-row">
+                        {{template "mobileNavTrigger" .}}
+                        <div class="filter-chips-group">
+                            <button class="filter-chip-btn" :class="{ active: sourceFilter === 'all' }" @click="sourceFilter = 'all'">
+                                All Logs
+                            </button>
+                            <button class="filter-chip-btn" :class="{ active: sourceFilter === 'xray' }" @click="sourceFilter = 'xray'">
+                                <a-icon type="thunderbolt"></a-icon> Xray Engine
+                            </button>
+                            <button class="filter-chip-btn" :class="{ active: sourceFilter === 'system' }" @click="sourceFilter = 'system'">
+                                <a-icon type="desktop"></a-icon> System Journal
+                            </button>
+                            <button class="filter-chip-btn" :class="{ active: sourceFilter === 'files' }" @click="sourceFilter = 'files'">
+                                <a-icon type="file-text"></a-icon> Access / Error Files
+                            </button>
+                        </div>
                     </div>
 
                     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                        <a-input-search placeholder="Filter log text, IP, level..." v-model="searchKey"
+                        <a-input-search class="toolbar-search" placeholder="Filter log text, IP, level..." v-model="searchKey"
                                         style="width: 240px;" allow-clear></a-input-search>
 
                         <a-select v-model="pollInterval" style="width: 110px;" @change="restartTimer">

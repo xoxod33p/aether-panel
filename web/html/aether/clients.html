@@ -185,7 +185,7 @@
                                     <span class="filter-chip" :class="{ active: filterProtocol === 'shadowsocks' }" @click="filterProtocol = 'shadowsocks'">SS</span>
                                 </div>
 
-                                <a-input-search placeholder="Search client name, UUID, port..." v-model="searchKey"
+                                <a-input-search class="toolbar-search" placeholder="Search client name, UUID, port..." v-model="searchKey"
                                                 style="width: 260px;" allow-clear></a-input-search>
                                 
                                 <a-button icon="reload" @click="getInbounds" style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle); color: #ffffff; border-radius: 6px;">
